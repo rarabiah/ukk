@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Peminjam - KashiteKudasai</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="petals-bg" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden"></div>
+<div class="wrap">
+  <div class="header">
+    <div class="header-title"><svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:6px"><g transform="translate(50,50)"><path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(0)"/><path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(72)"/><path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(144)"/><path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(216)"/><path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(288)"/><circle cx="0" cy="0" r="10" fill="rgba(255,255,255,0.35)"/><circle cx="0" cy="-8" r="2.5" fill="#fde68a"/><circle cx="7.6" cy="2.5" r="2.5" fill="#fde68a"/><circle cx="4.7" cy="6.5" r="2.5" fill="#fde68a"/><circle cx="-4.7" cy="6.5" r="2.5" fill="#fde68a"/><circle cx="-7.6" cy="2.5" r="2.5" fill="#fde68a"/></g></svg>KashiteKudasai</div>
+    <div class="header-right">
+      <div class="avatar-circle">PM</div>
+      <span id="nama-user">Peminjam &nbsp;|&nbsp; 2025/2026</span>
+      <button class="logout-btn" onclick="window.location.href='Login.html'">Keluar</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="sidebar">
+      <div class="sidebar-header">Menu Peminjam</div>
+      <div class="nav-item active" onclick="showPage('beranda',this)"><div class="nav-dot"></div>Beranda</div>
+      <div class="nav-item" onclick="showPage('daftar-alat',this)"><div class="nav-dot"></div>Lihat Daftar Alat</div>
+      <div class="nav-item" onclick="showPage('ajukan',this)"><div class="nav-dot"></div>Ajukan Peminjaman</div>
+      <div class="nav-item" onclick="showPage('kembalikan',this)"><div class="nav-dot"></div>Kembalikan Alat</div>
+      <div class="nav-item" onclick="showPage('riwayat',this)"><div class="nav-dot"></div>Riwayat Saya</div>
+      <div class="nav-item" onclick="showPage('denda-saya',this)"><div class="nav-dot"></div>Denda Saya</div>
+    </div>
+    <div class="content">
+
+      <!-- BERANDA -->
+      <div class="page active" id="page-beranda">
+        <div class="page-top"><div><div class="page-heading">Selamat Datang, Peminjam</div><div class="breadcrumb">Beranda &rsaquo; Dashboard</div></div></div>
+        <div class="stats">
+          <div class="stat-card teal"><div class="stat-icon">&#128203;</div><div><div class="stat-num" id="jml-pinjam-saya">0</div><div class="stat-lbl">Peminjaman Saya</div></div></div>
+          <div class="stat-card orange"><div class="stat-icon">&#9203;</div><div><div class="stat-num" id="jml-menunggu">0</div><div class="stat-lbl">Menunggu Verifikasi</div></div></div>
+          <div class="stat-card blue"><div class="stat-icon">&#128187;</div><div><div class="stat-num" id="jml-alat-tersedia">0</div><div class="stat-lbl">Alat Tersedia</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">Peminjaman Aktif Saya</div>
+          <table><thead><tr><th>ID</th><th>Alat</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th></tr></thead>
+          <tbody id="tbl-aktif-saya"></tbody></table>
+        </div>
+      </div>
+
+      <!-- DAFTAR ALAT -->
+      <div class="page" id="page-daftar-alat">
+        <div class="page-top"><div><div class="page-heading">Daftar Alat</div><div class="breadcrumb">Beranda &rsaquo; Daftar Alat</div></div></div>
+        <div class="search-row">
+          <input class="search-input" id="cari-alat" placeholder="Cari nama alat..."/>
+          <button class="btn btn-teal" onclick="renderDaftarAlat()">Cari</button>
+        </div>
+        <div class="alat-grid" id="grid-alat"></div>
+      </div>
+
+      <!-- AJUKAN PEMINJAMAN -->
+      <div class="page" id="page-ajukan">
+        <div class="page-top"><div><div class="page-heading">Ajukan Peminjaman</div><div class="breadcrumb">Beranda &rsaquo; Ajukan Peminjaman</div></div></div>
+        <div class="card">
+          <div class="card-head">Form Pengajuan</div>
+          <div id="alert-ajukan"></div>
+          <div class="form-grid">
+            <div class="form-row"><label class="form-label">Nama Peminjam</label><input class="form-input" id="aj-nama" placeholder="Nama lengkap Anda"/></div>
+            <div class="form-row"><label class="form-label">Alat yang Dipinjam</label><select class="form-input" id="aj-alat"></select></div>
+            <div class="form-row"><label class="form-label">Tanggal Pinjam</label><input type="date" class="form-input" id="aj-tgl-pinjam"/></div>
+            <div class="form-row"><label class="form-label">Tanggal Kembali</label><input type="date" class="form-input" id="aj-tgl-kembali"/></div>
+          </div>
+          <div class="form-row"><label class="form-label">Keperluan</label><textarea class="form-input" id="aj-keperluan" rows="2" placeholder="Jelaskan keperluan peminjaman..."></textarea></div>
+          <button class="btn btn-teal" onclick="ajukanPinjam()">Kirim Pengajuan</button>
+        </div>
+      </div>
+
+      <!-- KEMBALIKAN ALAT -->
+      <div class="page" id="page-kembalikan">
+        <div class="page-top"><div><div class="page-heading">Kembalikan Alat</div><div class="breadcrumb">Beranda &rsaquo; Kembalikan Alat</div></div></div>
+        <div class="card">
+          <div class="card-head">Peminjaman Aktif (Status: Disetujui)</div>
+          <table><thead><tr><th>ID</th><th>Alat</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Aksi</th></tr></thead>
+          <tbody id="tbl-bisa-kembali"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="card-head">Form Pengembalian</div>
+          <div id="alert-kembali"></div>
+          <div class="form-grid">
+            <div class="form-row"><label class="form-label">ID Peminjaman</label><input class="form-input" id="kb-id" placeholder="cth. P-001"/></div>
+            <div class="form-row"><label class="form-label">Tanggal Kembali</label><input type="date" class="form-input" id="kb-tgl"/></div>
+          </div>
+          <div class="form-row"><label class="form-label">Kondisi Alat</label><select class="form-input" id="kb-kondisi"><option>Baik / Lengkap</option><option>Rusak Ringan</option><option>Rusak Berat</option><option>Hilang</option></select></div>
+          <div class="form-row" style="margin-top:8px"><label class="form-label">Catatan</label><textarea class="form-input" id="kb-catatan" rows="2" placeholder="Tambahkan catatan..."></textarea></div>
+          <button class="btn btn-teal" onclick="kembalikanAlat()" style="margin-top:4px">Konfirmasi Pengembalian</button>
+        </div>
+      </div>
+
+      <!-- RIWAYAT -->
+      <div class="page" id="page-riwayat">
+        <div class="page-top"><div><div class="page-heading">Riwayat Peminjaman Saya</div><div class="breadcrumb">Beranda &rsaquo; Riwayat</div></div></div>
+        <div class="card">
+          <div class="card-head">Semua Riwayat</div>
+          <table><thead><tr><th>ID</th><th>Alat</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th></tr></thead>
+          <tbody id="tbl-riwayat"></tbody></table>
+        </div>
+      </div>
+
+      <!-- DENDA SAYA -->
+      <div class="page" id="page-denda-saya">
+        <div class="page-top"><div><div class="page-heading">Denda Saya</div><div class="breadcrumb">Beranda &rsaquo; Denda Saya</div></div></div>
+        <div class="card" id="card-total-denda" style="display:none">
+          <div class="card-head">Total Denda Belum Lunas</div>
+          <div id="total-denda-belum" style="font-size:24px;font-weight:800;color:#f43f5e;padding:8px 0"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">Rincian Denda</div>
+          <table>
+            <thead><tr><th>ID Pinjam</th><th>Alat</th><th>Keterlambatan</th><th>Kondisi</th><th>Total Denda</th><th>Status</th></tr></thead>
+            <tbody id="tbl-denda-saya"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+const NAMA_SAYA = 'Toji'; // nama peminjam default
+
+function getData(key,def){try{return JSON.parse(localStorage.getItem(key))||def;}catch(e){return def;}}
+function setData(key,val){localStorage.setItem(key,JSON.stringify(val));}
+function addLog(user,role,aktivitas,ket){
+  const log=getData('log',[]);
+  const now=new Date();
+  const waktu=now.toISOString().slice(0,16).replace('T',' ');
+  log.unshift({waktu,user,role,aktivitas,ket});
+  setData('log',log);
+}
+function badgeStatus(s){
+  const m={Verifikasi:'b-yellow',Disetujui:'b-blue',Ditolak:'b-red',Selesai:'b-green'};
+  return `<span class="badge ${m[s]||'b-gray'}">${s}</span>`;
+}
+function badgeKondisi(k){
+  const cls=k&&k.includes('Rusak')?'b-red':k==='Hilang'?'b-red':'b-green';
+  return `<span class="badge ${cls}">${k||'-'}</span>`;
+}
+function genId(){
+  const pinjam=getData('peminjaman',[]);
+  const nums=pinjam.map(p=>parseInt(p.id.replace('P-',''))||0);
+  const next=(nums.length?Math.max(...nums):0)+1;
+  return 'P-'+String(next).padStart(3,'0');
+}
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+  if(id==='beranda') renderBeranda();
+  if(id==='daftar-alat') renderDaftarAlat();
+  if(id==='ajukan') renderFormAjukan();
+  if(id==='kembalikan') renderKembalikan();
+  if(id==='riwayat') renderRiwayat();
+  if(id==='denda-saya') renderDendaSaya();
+}
+
+function renderBeranda(){
+  const pinjam=getData('peminjaman',[]);
+  const saya=pinjam.filter(p=>p.peminjam===NAMA_SAYA);
+  const alat=getData('alat',[]);
+  document.getElementById('jml-pinjam-saya').textContent=saya.length;
+  document.getElementById('jml-menunggu').textContent=saya.filter(p=>p.status==='Verifikasi').length;
+  document.getElementById('jml-alat-tersedia').textContent=alat.filter(a=>a.kondisi==='Baik').length;
+  const tbody=document.getElementById('tbl-aktif-saya');
+  const aktif=saya.filter(p=>p.status==='Verifikasi'||p.status==='Disetujui');
+  tbody.innerHTML=aktif.map(p=>`<tr>
+    <td>${p.id}</td><td>${p.alat}</td><td>${p.tglPinjam}</td><td>${p.tglKembali}</td>
+    <td>${badgeStatus(p.status)}</td>
+  </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#9ca3af">Tidak ada peminjaman aktif</td></tr>';
+}
+
+function renderDaftarAlat(){
+  const alat=getData('alat',[]);
+  const filter=document.getElementById('cari-alat').value.toLowerCase();
+  const list=filter?alat.filter(a=>a.nama.toLowerCase().includes(filter)):alat;
+  const grid=document.getElementById('grid-alat');
+  grid.innerHTML=list.map(a=>`
+    <div class="alat-card">
+      <div class="alat-nama">${a.nama}</div>
+      <div class="alat-kat">${a.kategori}</div>
+      <div class="alat-jml">Tersedia: ${a.jumlah} unit</div>
+      <div style="margin-top:6px">${badgeKondisi(a.kondisi)}</div>
+      ${a.ket?`<div style="font-size:11px;color:#6b7280;margin-top:4px">${a.ket}</div>`:''}
+    </div>
+  `).join('')||'<div style="color:#9ca3af;font-size:12px">Tidak ada alat ditemukan</div>';
+}
+
+function renderFormAjukan(){
+  const alat=getData('alat',[]);
+  const sel=document.getElementById('aj-alat');
+  sel.innerHTML=alat.map(a=>`<option value="${a.nama}">${a.nama} (${a.kategori})</option>`).join('');
+  const today=new Date().toISOString().slice(0,10);
+  document.getElementById('aj-tgl-pinjam').value=today;
+  document.getElementById('aj-nama').value=NAMA_SAYA;
+}
+
+function ajukanPinjam(){
+  const nama=document.getElementById('aj-nama').value.trim();
+  const alat=document.getElementById('aj-alat').value;
+  const tglPinjam=document.getElementById('aj-tgl-pinjam').value;
+  const tglKembali=document.getElementById('aj-tgl-kembali').value;
+  const alertEl=document.getElementById('alert-ajukan');
+  if(!nama||!alat||!tglPinjam||!tglKembali){alertEl.innerHTML='<div class="alert alert-error">Semua field wajib diisi!</div>';return;}
+  if(tglKembali<=tglPinjam){alertEl.innerHTML='<div class="alert alert-error">Tanggal kembali harus setelah tanggal pinjam!</div>';return;}
+  const pinjam=getData('peminjaman',[]);
+  const id=genId();
+  pinjam.push({id,peminjam:nama,alat,tglPinjam,tglKembali,status:'Verifikasi'});
+  setData('peminjaman',pinjam);
+  addLog('toji','Peminjam','Ajukan Peminjaman',alat+' — 1 unit');
+  alertEl.innerHTML='<div class="alert alert-success">Pengajuan berhasil dikirim! Menunggu verifikasi petugas.</div>';
+  document.getElementById('aj-tgl-kembali').value='';
+  document.getElementById('aj-keperluan').value='';
+  setTimeout(()=>alertEl.innerHTML='',3000);
+}
+
+function renderKembalikan(){
+  const pinjam=getData('peminjaman',[]);
+  const saya=pinjam.filter(p=>p.peminjam===NAMA_SAYA&&p.status==='Disetujui');
+  const tbody=document.getElementById('tbl-bisa-kembali');
+  tbody.innerHTML=saya.map(p=>`<tr>
+    <td>${p.id}</td><td>${p.alat}</td><td>${p.tglPinjam}</td><td>${p.tglKembali}</td>
+    <td><button class="btn btn-teal" onclick="isiFormKembali('${p.id}','${p.tglKembali}')">Kembalikan</button></td>
+  </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#9ca3af">Tidak ada alat yang perlu dikembalikan</td></tr>';
+}
+
+function isiFormKembali(id,tgl){
+  document.getElementById('kb-id').value=id;
+  document.getElementById('kb-tgl').value=tgl;
+  window.scrollTo(0,300);
+}
+
+function kembalikanAlat(){
+  const id=document.getElementById('kb-id').value.trim();
+  const tgl=document.getElementById('kb-tgl').value;
+  const kondisi=document.getElementById('kb-kondisi').value;
+  const catatan=document.getElementById('kb-catatan').value.trim();
+  const alertEl=document.getElementById('alert-kembali');
+  if(!id||!tgl){alertEl.innerHTML='<div class="alert alert-error">ID dan tanggal kembali wajib diisi!</div>';return;}
+  const pinjam=getData('peminjaman',[]);
+  const p=pinjam.find(x=>x.id===id&&x.peminjam===NAMA_SAYA);
+  if(!p){alertEl.innerHTML='<div class="alert alert-error">ID Peminjaman tidak ditemukan atau bukan milik Anda!</div>';return;}
+  p.status='Selesai';
+  setData('peminjaman',pinjam);
+  const kb=getData('pengembalian',[]);
+  kb.push({id,peminjam:p.peminjam,alat:p.alat,tglPinjam:p.tglPinjam,tglKembali:tgl,kondisi,catatan});
+  setData('pengembalian',kb);
+  addLog('toji','Peminjam','Kembalikan Alat',p.alat+' — '+kondisi);
+  alertEl.innerHTML='<div class="alert alert-success">Pengembalian berhasil dicatat!</div>';
+  document.getElementById('kb-id').value='';
+  document.getElementById('kb-tgl').value='';
+  document.getElementById('kb-catatan').value='';
+  renderKembalikan();
+  setTimeout(()=>alertEl.innerHTML='',2500);
+}
+
+function renderRiwayat(){
+  const pinjam=getData('peminjaman',[]);
+  const saya=pinjam.filter(p=>p.peminjam===NAMA_SAYA);
+  const tbody=document.getElementById('tbl-riwayat');
+  tbody.innerHTML=saya.map(p=>`<tr>
+    <td>${p.id}</td><td>${p.alat}</td><td>${p.tglPinjam}</td><td>${p.tglKembali}</td>
+    <td>${badgeStatus(p.status)}</td>
+  </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#9ca3af">Belum ada riwayat</td></tr>';
+}
+
+// Init data jika belum ada
+function initData(){
+  if(!getData('alat',null)){
+    setData('alat',[
+      {id:1,nama:'Laptop Asus',kategori:'Komputer',jumlah:5,kondisi:'Baik',ket:''},
+      {id:2,nama:'Proyektor LCD',kategori:'Audio Visual',jumlah:3,kondisi:'Baik',ket:''},
+      {id:3,nama:'Kamera DSLR',kategori:'Audio Visual',jumlah:2,kondisi:'Rusak Ringan',ket:''},
+      {id:4,nama:'Mikrofon',kategori:'Audio Visual',jumlah:4,kondisi:'Baik',ket:''},
+      {id:5,nama:'Tripod',kategori:'Audio Visual',jumlah:3,kondisi:'Baik',ket:''}
+    ]);
+  }
+  if(!getData('peminjaman',null)){
+    setData('peminjaman',[
+      {id:'P-001',peminjam:'Zara Naufal',alat:'Laptop Asus',tglPinjam:'2025-05-01',tglKembali:'2025-05-07',status:'Verifikasi'},
+      {id:'P-002',peminjam:'Raiden',alat:'Proyektor LCD',tglPinjam:'2025-04-28',tglKembali:'2025-05-03',status:'Disetujui'},
+      {id:'P-003',peminjam:'Toji',alat:'Kamera DSLR',tglPinjam:'2025-04-25',tglKembali:'2025-04-30',status:'Selesai'},
+      {id:'P-004',peminjam:'Axel',alat:'Tripod',tglPinjam:'2025-04-22',tglKembali:'2025-04-28',status:'Selesai'}
+    ]);
+  }
+  if(!getData('pengembalian',null)){
+    setData('pengembalian',[
+      {id:'P-003',peminjam:'Toji',alat:'Kamera DSLR',tglPinjam:'2025-04-25',tglKembali:'2025-04-30',kondisi:'Baik / Lengkap',catatan:''},
+    ]);
+  }
+}
+
+function renderDendaSaya(){
+  const denda=getData('denda',[]);
+  const saya=denda.filter(d=>d.peminjam===NAMA_SAYA);
+  const tbody=document.getElementById('tbl-denda-saya');
+  tbody.innerHTML=saya.map(d=>`<tr>
+    <td>${d.idPinjam}</td>
+    <td>${d.alat}</td>
+    <td>${d.keterlambatan>0?d.keterlambatan+' hari':'-'}</td>
+    <td>${d.kondisi}</td>
+    <td style="font-weight:700;color:#f43f5e">Rp${Number(d.total).toLocaleString()}</td>
+    <td>${d.status==='Lunas'?'<span class="badge b-green">Lunas</span>':'<span class="badge b-red">Belum Lunas</span>'}</td>
+  </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:#c084fc">Tidak ada denda</td></tr>';
+  const totalBelum=saya.filter(d=>d.status!=='Lunas').reduce((s,d)=>s+Number(d.total),0);
+  const cardTotal=document.getElementById('card-total-denda');
+  if(totalBelum>0){
+    cardTotal.style.display='block';
+    document.getElementById('total-denda-belum').textContent='Rp'+totalBelum.toLocaleString();
+  } else {
+    cardTotal.style.display='none';
+  }
+}
+
+(function(){
+  var colors=['#f9a8d4','#f0abfc','#fda4af','#e879f9','#fce7f3','#f5d0fe','#fbcfe8'];
+  var cont=document.getElementById('petals-bg');
+  if(!cont)return;
+  for(var i=0;i<14;i++){
+    (function(i){
+      var size=10+Math.random()*18;
+      var left=Math.random()*100;
+      var dur=7+Math.random()*9;
+      var delay=Math.random()*14;
+      var c=colors[Math.floor(Math.random()*colors.length)];
+      var ns='http://www.w3.org/2000/svg';
+      var svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('width',size);svg.setAttribute('height',size);
+      svg.setAttribute('viewBox','0 0 100 100');
+      svg.style.position='fixed';svg.style.top='-60px';svg.style.left=left+'%';
+      var g=document.createElementNS(ns,'g');
+      g.setAttribute('transform','translate(50,50)');
+      var path='M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z';
+      for(var r=0;r<5;r++){
+        var p=document.createElementNS(ns,'path');
+        p.setAttribute('d',path);p.setAttribute('fill',c);
+        p.setAttribute('transform','rotate('+(r*72)+')');p.setAttribute('opacity','0.75');
+        g.appendChild(p);
+      }
+      var dot=document.createElementNS(ns,'circle');
+      dot.setAttribute('cx','0');dot.setAttribute('cy','0');
+      dot.setAttribute('r','5');dot.setAttribute('fill','#fde68a');
+      g.appendChild(dot);svg.appendChild(g);cont.appendChild(svg);
+      var startTime=null;
+      var x=left/100*window.innerWidth;
+      function animate(ts){
+        if(!startTime)startTime=ts+delay*1000;
+        if(ts<startTime){requestAnimationFrame(animate);return;}
+        var elapsed=(ts-startTime)/1000;
+        var progress=(elapsed%dur)/dur;
+        var cy=-60+progress*(window.innerHeight+120);
+        var cx=x+Math.sin(elapsed*1.2)*25;
+        var rot=elapsed*20;
+        svg.style.transform='translate('+cx+'px,'+cy+'px) rotate('+rot+'deg)';
+        svg.style.left='0';
+        svg.style.opacity=progress<0.08?progress*8:progress>0.88?(1-progress)*8:0.55;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })(i);
+  }
+})();
+</script>
+</body>

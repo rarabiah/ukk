@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login - KashiteKudasai</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f3e8ff 0%,#fce4f0 50%,#ffe4f0 100%);
+  overflow:hidden;position:relative;
+}
+
+/* kelopak jatuh */
+.petal-fall{position:fixed;top:-60px;pointer-events:none;z-index:0;opacity:0.7}
+
+/* wrapper */
+.sakura-wrap{
+  position:relative;z-index:1;
+  width:620px;height:620px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sakura-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  filter:drop-shadow(0 10px 36px rgba(200,100,180,0.32));
+}
+
+/* form */
+.login-box{
+  position:relative;z-index:2;
+  width:228px;text-align:center;padding:0 6px;
+}
+.logo-wrap{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#c084fc,#f472b6);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 8px;
+  box-shadow:0 4px 14px rgba(192,132,252,0.45);
+}
+.login-title{font-size:17px;font-weight:800;color:#7c3aed;letter-spacing:.3px}
+.login-sub{font-size:10px;color:#b07fd4;margin-top:3px;margin-bottom:14px}
+.form-row{margin-bottom:10px;text-align:left}
+.form-label{display:block;font-size:10px;color:#9333ea;font-weight:700;margin-bottom:3px;letter-spacing:.5px}
+.form-input{
+  width:100%;padding:8px 14px;
+  border:1.5px solid #e9d5ff;border-radius:20px;
+  font-size:12px;color:#3b0764;
+  background:rgba(255,255,255,0.9);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.form-input::placeholder{color:#d8b4fe}
+.form-input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,0.18)}
+.btn-login{
+  width:100%;padding:9px;
+  background:linear-gradient(135deg,#c084fc,#f472b6);
+  color:#fff;border:none;border-radius:20px;
+  font-size:12px;font-weight:700;cursor:pointer;margin-top:4px;
+  box-shadow:0 4px 14px rgba(192,132,252,0.4);
+  transition:opacity .2s,transform .15s;
+}
+.btn-login:hover{opacity:.9;transform:translateY(-2px)}
+.btn-login:active{transform:translateY(0)}
+.alert{padding:7px 10px;border-radius:10px;font-size:11px;margin-bottom:8px;display:none}
+.alert-error{background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;display:block}
+.reset-link{display:block;text-align:center;margin-top:8px;font-size:9px;color:#d8b4fe;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- kelopak jatuh dibuat JS -->
+<div id="petals-container"></div>
+
+<div class="sakura-wrap">
+
+  <!-- BUNGA SAKURA BESAR — SVG dengan animateTransform native -->
+  <svg class="sakura-svg" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pg1" cx="50%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#fff0f8"/>
+        <stop offset="55%" stop-color="#fcd7f0"/>
+        <stop offset="100%" stop-color="#f9a8d4"/>
+      </radialGradient>
+      <radialGradient id="pg2" cx="50%" cy="25%" r="75%">
+        <stop offset="0%" stop-color="#fdf4ff"/>
+        <stop offset="55%" stop-color="#f0d0fc"/>
+        <stop offset="100%" stop-color="#d946ef"/>
+      </radialGradient>
+      <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fffbfe"/>
+        <stop offset="100%" stop-color="#fce7f3"/>
+      </radialGradient>
+    </defs>
+
+    <!-- goyang seluruh bunga -->
+    <g transform="translate(240,240)">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 0 0;3 0 0;-2 0 0;2.5 0 0;-1.5 0 0;0 0 0"
+        dur="4s" repeatCount="indefinite" additive="sum"/>
+
+      <!-- KELOPAK 1 -->
+      <g transform="rotate(0)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 0 0;5 0 0;-4 0 0;4 0 0;0 0 0"
+          dur="3s" begin="0s" repeatCount="indefinite" additive="sum"/>
+        <path d="M0,-12 C-58,-38 -78,-115 -40,-168 Q-20,-198 0,-198 Q20,-198 40,-168 C78,-115 58,-38 0,-12 Z"
+          fill="url(#pg1)" stroke="#f0b0d8" stroke-width="1.5"/>
+        <path d="M0,-12 Q0,-80 0,-188" stroke="#f9c8e8" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- KELOPAK 2 -->
+      <g transform="rotate(72)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="72 0 0;77 0 0;68 0 0;76 0 0;72 0 0"
+          dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+        <path d="M0,-12 C-58,-38 -78,-115 -40,-168 Q-20,-198 0,-198 Q20,-198 40,-168 C78,-115 58,-38 0,-12 Z"
+          fill="url(#pg2)" stroke="#e0a0d0" stroke-width="1.5"/>
+        <path d="M0,-12 Q0,-80 0,-188" stroke="#f0c0e8" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- KELOPAK 3 -->
+      <g transform="rotate(144)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="144 0 0;149 0 0;140 0 0;148 0 0;144 0 0"
+          dur="2.9s" begin="0.8s" repeatCount="indefinite"/>
+        <path d="M0,-12 C-58,-38 -78,-115 -40,-168 Q-20,-198 0,-198 Q20,-198 40,-168 C78,-115 58,-38 0,-12 Z"
+          fill="url(#pg1)" stroke="#f0b0d8" stroke-width="1.5"/>
+        <path d="M0,-12 Q0,-80 0,-188" stroke="#f9c8e8" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- KELOPAK 4 -->
+      <g transform="rotate(216)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="216 0 0;221 0 0;212 0 0;220 0 0;216 0 0"
+          dur="3.4s" begin="1.2s" repeatCount="indefinite"/>
+        <path d="M0,-12 C-58,-38 -78,-115 -40,-168 Q-20,-198 0,-198 Q20,-198 40,-168 C78,-115 58,-38 0,-12 Z"
+          fill="url(#pg2)" stroke="#e0a0d0" stroke-width="1.5"/>
+        <path d="M0,-12 Q0,-80 0,-188" stroke="#f0c0e8" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- KELOPAK 5 -->
+      <g transform="rotate(288)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="288 0 0;293 0 0;284 0 0;292 0 0;288 0 0"
+          dur="3.1s" begin="1.6s" repeatCount="indefinite"/>
+        <path d="M0,-12 C-58,-38 -78,-115 -40,-168 Q-20,-198 0,-198 Q20,-198 40,-168 C78,-115 58,-38 0,-12 Z"
+          fill="url(#pg1)" stroke="#f0b0d8" stroke-width="1.5"/>
+        <path d="M0,-12 Q0,-80 0,-188" stroke="#f9c8e8" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- lingkaran tengah -->
+      <circle cx="0" cy="0" r="118" fill="url(#cg)" stroke="#f5c6e8" stroke-width="1.5"/>
+
+      <!-- putik + benang sari -->
+      <circle cx="0" cy="0" r="14" fill="#f9a8d4" opacity="0.65"/>
+      <line x1="0" y1="-2" x2="0" y2="-26" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="0" cy="-27" r="4" fill="#fbbf24"/>
+      <line x1="0" y1="-2" x2="23" y2="-9" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="24" cy="-10" r="4" fill="#fbbf24"/>
+      <line x1="0" y1="-2" x2="14" y2="18" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="15" cy="19" r="4" fill="#fbbf24"/>
+      <line x1="0" y1="-2" x2="-14" y2="18" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-15" cy="19" r="4" fill="#fbbf24"/>
+      <line x1="0" y1="-2" x2="-23" y2="-9" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-24" cy="-10" r="4" fill="#fbbf24"/>
+    </g>
+  </svg>
+
+  <!-- Form login -->
+  <div class="login-box">
+    <div class="logo-wrap">
+      <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(50,50)">
+          <path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(0)"/>
+          <path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(72)"/>
+          <path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(144)"/>
+          <path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(216)"/>
+          <path d="M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z" fill="white" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="10" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="0" cy="-8" r="2.5" fill="#fde68a"/>
+          <circle cx="7.6" cy="2.5" r="2.5" fill="#fde68a"/>
+          <circle cx="4.7" cy="6.5" r="2.5" fill="#fde68a"/>
+          <circle cx="-4.7" cy="6.5" r="2.5" fill="#fde68a"/>
+          <circle cx="-7.6" cy="2.5" r="2.5" fill="#fde68a"/>
+        </g>
+      </svg>
+    </div>
+    <div class="login-title">KashiteKudasai</div>
+    <div class="login-sub">Sistem Informasi Peminjaman Alat</div>
+
+    <div id="alert-login"></div>
+
+    <div class="form-row">
+      <label class="form-label">USERNAME</label>
+      <input class="form-input" id="username" placeholder="Masukkan username" onkeydown="if(event.key==='Enter')login()"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label">PASSWORD</label>
+      <input class="form-input" id="password" type="password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')login()"/>
+    </div>
+
+    <button class="btn-login" onclick="login()">Masuk</button>
+    <span class="reset-link" onclick="resetData()">Reset data &amp; akun</span>
+  </div>
+</div>
+
+<script>
+// ===== KELOPAK BERJATUHAN =====
+(function(){
+  var colors=['#f9a8d4','#f0abfc','#fda4af','#e879f9','#fce7f3','#f5d0fe','#fbcfe8'];
+  var cont=document.getElementById('petals-container');
+  for(var i=0;i<20;i++){
+    (function(i){
+      var size=22+Math.random()*32;
+      var left=Math.random()*100;
+      var dur=5+Math.random()*8;
+      var delay=Math.random()*12;
+      var c=colors[Math.floor(Math.random()*colors.length)];
+      var ns='http://www.w3.org/2000/svg';
+      var svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('width',size);
+      svg.setAttribute('height',size);
+      svg.setAttribute('viewBox','0 0 100 100');
+      svg.classList.add('petal-fall');
+      svg.style.left=left+'%';
+      svg.style.animationDuration=dur+'s';
+      svg.style.animationDelay=delay+'s';
+
+      // path kelopak sakura
+      var petalPath='M0,-5 C-16,-11 -22,-32 -11,-47 Q-5,-56 0,-56 Q5,-56 11,-47 C22,-32 16,-11 0,-5 Z';
+      var g=document.createElementNS(ns,'g');
+      g.setAttribute('transform','translate(50,50)');
+      for(var r=0;r<5;r++){
+        var p=document.createElementNS(ns,'path');
+        p.setAttribute('d',petalPath);
+        p.setAttribute('fill',c);
+        p.setAttribute('transform','rotate('+(r*72)+')');
+        p.setAttribute('opacity','0.85');
+        g.appendChild(p);
+      }
+      var dot=document.createElementNS(ns,'circle');
+      dot.setAttribute('cx','0');dot.setAttribute('cy','0');
+      dot.setAttribute('r','5');dot.setAttribute('fill','#fde68a');
+      g.appendChild(dot);
+      svg.appendChild(g);
+      cont.appendChild(svg);
+
+      // animasi jatuh pakai JS
+      var y=-60;
+      var x=parseFloat(left)/100*window.innerWidth;
+      var rot=0;
+      var rotSpeed=(Math.random()-0.5)*3;
+      var speed=40+Math.random()*60;
+      var startTime=null;
+
+      function animate(ts){
+        if(!startTime) startTime=ts+delay*1000;
+        if(ts<startTime){requestAnimationFrame(animate);return;}
+        var elapsed=(ts-startTime)/1000;
+        var progress=elapsed/dur;
+        if(progress>1){startTime=ts;return requestAnimationFrame(animate);}
+        var cy=-60+progress*(window.innerHeight+120);
+        var cx=x+Math.sin(elapsed*1.5)*30;
+        rot+=rotSpeed;
+        svg.style.transform='translate('+cx+'px,'+cy+'px) rotate('+rot+'deg)';
+        svg.style.left='0';
+        svg.style.opacity=progress<0.1?progress*7:progress>0.85?(1-progress)*7:0.65;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })(i);
+  }
+})();
+
+// ===== AUTH =====
+function getData(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function setData(k,v){localStorage.setItem(k,JSON.stringify(v));}
+
+function initUsers(){
+  setData('users',[
+    {id:1,nama:'Aulyya',username:'aulyya',password:'aulyya123',role:'Admin'},
+    {id:2,nama:'Gojo',username:'gojo',password:'gojo123',role:'Petugas'},
+    {id:3,nama:'Toji',username:'toji',password:'toji123',role:'Peminjam'},
+    {id:4,nama:'Rina Sari',username:'rina_s',password:'rina123',role:'Peminjam'}
+  ]);
+}
+
+function login(){
+  var u=document.getElementById('username').value.trim();
+  var p=document.getElementById('password').value.trim();
+  var el=document.getElementById('alert-login');
+  if(!u||!p){el.innerHTML='<div class="alert alert-error">Username dan password wajib diisi!</div>';return;}
+  var users=getData('users',[]);
+  var user=users.find(function(x){return x.username===u&&x.password===p;});
+  if(!user){el.innerHTML='<div class="alert alert-error">Username atau password salah!</div>';return;}
+  el.innerHTML='';
+  if(user.role==='Admin') window.location.href='Admin.html';
+  else if(user.role==='Petugas') window.location.href='Pekerja.html';
+  else window.location.href='Peminjam.html';
+}
+
+function resetData(){
+  localStorage.clear();
+  initUsers();
+  alert('Data direset! Silakan login ulang.');
+}
+
+initUsers();
+</script>
+</body>
+</html>

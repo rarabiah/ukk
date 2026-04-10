@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch KashiteKudasai",
+            "url": "http://localhost:8080/PeminjamanAlat/Login.html",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}
